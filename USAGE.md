@@ -58,10 +58,13 @@ If any are "no," refine before deploying.
 
 ## Real Examples (See examples/ folder)
 
-- `claude-assistant.md` - Coding helper
+- `claude-code-reviewer.md` - Ruby/Rails code reviewer
 - `claude-researcher.md` - Research AI
-- `agent-tool-user.md` - Multi-tool agent
+- `agent-multi-tool.md` - Multi-tool agent
 - `rules-amazon-q.md` - Amazon Q governance
+- `cursor-rules-fullstack.md` - Cursor rules for Next.js/TypeScript project
+- `kiro-steering-saas-app.md` - Kiro steering for a SaaS team
+- `claude-behavioral-guidelines.md` - Behavioral guidelines (Karpathy-inspired: think first, simplicity, surgical edits, goal-driven)
 
 ## After Deployment
 

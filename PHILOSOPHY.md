@@ -42,6 +42,13 @@ A **steering document** specifies how AI should behave in your context:
 **6. Testable**
 You should be able to write tests to verify the AI follows it
 
+**7. Goals > Instructions**
+Tell the AI what success looks like, not just what to do.  
+❌ "Fix the bug"  
+✅ "Write a test that reproduces the bug, then make it pass"  
+
+LLMs are exceptionally good at looping until they meet specific, verifiable criteria. Weak criteria ("make it work") require constant human clarification; strong success criteria let the AI operate independently. — *Andrej Karpathy*
+
 ## Core Components
 
 - **Identity**: Who are you in this context?

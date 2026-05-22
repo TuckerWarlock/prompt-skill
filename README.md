@@ -1,13 +1,17 @@
-# Prompt Skill: Master Steering Document Generator
+# AI Instructions
 
-A comprehensive prompt-based skill that teaches AI systems how to create the perfect steering documents for any AI toolset.
+A reference guide and example library for writing AI instruction files — CLAUDE.md, AGENTS.md, `.cursor/rules/`, `.kiro/steering/`, `copilot-instructions.md`, Amazon Q rules, and more.
 
 ## Overview
 
 This skill is entirely **prompt-based** - a single, powerful prompt that guides AI systems to generate excellent:
-- **CLAUDE.md** - Claude AI system cards
-- **AGENT.md** - Agent/tool-using system specifications
-- **rules.md** - Amazon Q / Kiro system rules and guidelines
+- **CLAUDE.md** - Claude Code project context files
+- **AGENTS.md** - Cross-platform agent instructions (Copilot, Cursor, Cline, Codex, Jules)
+- **SKILL.md** - Vercel/Claude reusable agent capability packages
+- **rules.md** - Amazon Q compliance and governance rules
+- **.cursor/rules/** - Cursor IDE project and user rules
+- **.kiro/steering/** - Kiro IDE workspace steering files
+- **copilot-instructions.md** - GitHub Copilot CLI custom instructions
 
 ## How It Works
 
@@ -38,10 +42,13 @@ I need to create a steering document for my AI system that [describe your use ca
 | File | Purpose |
 |------|---------|
 | STEERING.md | Main prompt that generates steering docs |
-| examples/claude-assistant.md | Example: Coding assistant |
+| examples/claude-code-reviewer.md | Example: Claude code reviewer |
 | examples/claude-researcher.md | Example: Research AI |
-| examples/agent-tool-user.md | Example: Tool-using agent |
+| examples/agent-multi-tool.md | Example: Tool-using agent |
 | examples/rules-amazon-q.md | Example: Amazon Q rules |
+| examples/cursor-rules-fullstack.md | Example: Cursor rules (Next.js project) |
+| examples/kiro-steering-saas-app.md | Example: Kiro steering (SaaS app) |
+| examples/claude-behavioral-guidelines.md | Example: Behavioral guidelines (Karpathy-inspired) |
 | PHILOSOPHY.md | Design principles and best practices |
 | USAGE.md | Step-by-step usage guide |
 | VALIDATION.md | How to test your steering document |
@@ -58,12 +65,25 @@ This skill embodies key principles:
 
 ## Use Cases
 
-✅ Building Claude.md for enterprise Claude deployments  
-✅ Creating AGENT.md for multi-tool AI systems  
+✅ Building CLAUDE.md for Claude Code projects  
+✅ Creating AGENTS.md for Copilot, Cursor, Cline, Codex, Jules  
+✅ Generating Cursor `.cursor/rules/` for a team  
+✅ Writing Kiro `.kiro/steering/` workspace files  
 ✅ Generating rules.md for Amazon Q governance  
 ✅ Establishing consistent AI behavior across teams  
-✅ Documenting AI system requirements for compliance  
-✅ Training new AI systems on your org's standards
+✅ Creating compliance documentation  
+
+## Examples — By AI System
+
+| System | File |
+|--------|------|
+| Claude (context) | `examples/claude-code-reviewer.md` — Ruby/Rails code reviewer |
+| Claude (context) | `examples/claude-researcher.md` — Academic paper synthesizer |
+| Claude (behavior) | `examples/claude-behavioral-guidelines.md` — Karpathy-inspired coding principles |
+| Agents | `examples/agent-multi-tool.md` — Multi-tool research agent |
+| Amazon Q | `examples/rules-amazon-q.md` — Compliance rules |
+| Cursor | `examples/cursor-rules-fullstack.md` — Next.js/TypeScript project |
+| Kiro | `examples/kiro-steering-saas-app.md` — SaaS team workspace |
 
 ## Getting Started
 

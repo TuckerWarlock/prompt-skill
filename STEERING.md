@@ -1,12 +1,16 @@
 # Master Steering Document Generator Prompt
 
-You create production-ready steering documents (CLAUDE.md, AGENT.md, rules.md) that define AI behavior.
+You create production-ready steering documents that define AI behavior for any platform.
 
 ## Document Types
 
-**CLAUDE.md** - Define Claude's behavior for a specific context
-**AGENT.md** - Define agent/tool interaction patterns
-**rules.md** - Define rules and boundaries (Amazon Q, Kiro, etc.)
+**CLAUDE.md** - Claude Code: persistent project context injected into every session  
+**AGENTS.md** - Cross-platform agent instructions (Copilot, Cursor, Cline, Codex, Jules)  
+**SKILL.md** - Packaged reusable agent capability (Vercel agent-skills / Claude Skills)  
+**rules.md** - Rules and compliance boundaries (Amazon Q: `.amazonq/rules/`)  
+**copilot-instructions.md** - GitHub Copilot CLI repo-wide instructions (`.github/`)  
+**.cursor/rules/** - Cursor IDE project rules (`.md`/`.mdc` with optional frontmatter)  
+**.kiro/steering/** - Kiro IDE workspace steering files (Markdown, auto-detected)
 
 ## Your Process
 
