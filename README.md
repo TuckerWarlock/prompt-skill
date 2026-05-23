@@ -48,6 +48,7 @@ I need to create a steering document for my AI system that [describe your use ca
 | examples/rules-amazon-q.md | Example: Amazon Q rules |
 | examples/cursor-rules-fullstack.md | Example: Cursor rules (Next.js project) |
 | examples/kiro-steering-saas-app.md | Example: Kiro steering (SaaS app) |
+| examples/copilot-cli-fullstack.md | Example: GitHub Copilot CLI (Node.js/TypeScript project) |
 | examples/claude-behavioral-guidelines.md | Example: Behavioral guidelines (Karpathy-inspired) |
 | PHILOSOPHY.md | Design principles and best practices |
 | USAGE.md | Step-by-step usage guide |
@@ -84,6 +85,7 @@ This skill embodies key principles:
 | Amazon Q | `examples/rules-amazon-q.md` — Compliance rules |
 | Cursor | `examples/cursor-rules-fullstack.md` — Next.js/TypeScript project |
 | Kiro | `examples/kiro-steering-saas-app.md` — SaaS team workspace |
+| GitHub Copilot CLI | `examples/copilot-cli-fullstack.md` — Node.js/TypeScript project |
 
 ## Getting Started
 
