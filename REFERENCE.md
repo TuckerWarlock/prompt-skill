@@ -1,10 +1,12 @@
 # Real-World Steering Standards Reference
 
-*Sources: Official documentation from Anthropic, GitHub, OpenAI, Cursor, Kiro, Vercel — last verified May 2026.*
+*Sources: Official documentation from Anthropic, GitHub, OpenAI, Google, Cursor, Kiro, Vercel. Each section below carries its own "Verified" date — this space moves fast enough that a single doc-wide date goes stale unevenly across vendors (see the Amazon Q → Kiro sunset, which is exactly the kind of fact a blanket date would have hidden).*
 
 ---
 
 ## CLAUDE.md (Anthropic / Claude Code)
+*Verified: May 2026*
+
 **Purpose**: Persistent project context for Claude Code sessions  
 **Location**: Project root, any parent directory, or `~/.claude` (global)  
 **Scope**: Architecture, commands, conventions, team workflows  
@@ -44,7 +46,38 @@ pytest tests/ -v               # run tests
 
 ---
 
+## GEMINI.md (Google Gemini CLI)
+*Verified: Jul 2026*
+
+**Purpose**: Hierarchical instructional context for the Gemini CLI  
+**Location**: `~/.gemini/GEMINI.md` (global) plus `GEMINI.md` in the workspace directory and its parent/child directories  
+**Scope**: Persona, coding style, project-specific instructions  
+**Source**: https://geminicli.com/docs/cli/gemini-md/
+
+**How it works**:
+- Hierarchical: global file loads first, then project-level files are discovered by walking the directory tree
+- All discovered files are concatenated and sent to the model with every prompt
+- `@path/to/file.md` import syntax pulls in additional files (relative or absolute paths) — lets a root `GEMINI.md` stay short while including subdirectory detail
+- `/memory show` prints the exact concatenated context currently in effect; `/memory reload` re-scans all files without restarting the session
+
+**Example**:
+```markdown
+# Project Context
+
+Backend: Go 1.23, gRPC. Frontend: none (headless service).
+
+@services/orders/GEMINI.md
+
+## Conventions
+- Wrap errors with %w, never swallow silently
+- Table-driven tests only
+```
+
+---
+
 ## AGENTS.md (Open Standard)
+*Verified: May 2026*
+
 **Purpose**: Instructions for AI coding agents  
 **Location**: Project root + nested subdirectories; `~/.codex/AGENTS.md` for global (Codex)  
 **Scope**: Build/test commands, code patterns, CI/CD info, project conventions  
@@ -56,7 +89,7 @@ pytest tests/ -v               # run tests
 - Use `AGENTS.override.md` to temporarily override without deleting the base file
 - Copilot CLI: also reads `CLAUDE.md` and `GEMINI.md` at root
 
-**OpenAI Codex specifics** (https://developers.openai.com/codex/guides/agents-md):
+**OpenAI Codex specifics** (https://developers.openai.com/codex/guides/agents-md) — *Verified: Jul 2026*:
 - Global: `~/.codex/AGENTS.md` (or set `CODEX_HOME` for a custom profile)
 - Discovery order per directory: `AGENTS.override.md` → `AGENTS.md` → fallback filenames
 - Combined size limit: 32 KiB by default (`project_doc_max_bytes` in `~/.codex/config.toml`)
@@ -79,6 +112,8 @@ pytest tests/ -v               # run tests
 ---
 
 ## SKILL.md (Vercel Agent Skills / Claude Skills)
+*Verified: Jul 2026 — now also consumed by Cursor, Gemini CLI, Codex CLI, and Antigravity, not just Claude*
+
 **Purpose**: Manifest for reusable, packaged agent capabilities  
 **Location**: `skills/{skill-name}/SKILL.md` inside a skill repository  
 **Scope**: Define when to invoke the skill, how it works, what scripts to run  
@@ -114,29 +149,9 @@ description: One sentence with trigger phrases. E.g. "Deploy my app", "Check log
 
 ---
 
-## rules.md (Amazon Q)
-**Purpose**: Project coding standards and compliance rules  
-**Location**: `.amazonq/rules/` folder (multiple files OK)  
-**Scope**: Security, coding patterns, governance
-
-**Features**:
-- Auto-applied in IDE chat
-- Toggle on/off per session
-- Created via chat UI or directly on filesystem
-- Markdown format, plain prose or structured rules
-
-**Example**:
-```markdown
-# Encryption Rules
-
-All S3 buckets must have encryption enabled,
-enforce SSL, and block public access.
-All DynamoDB tables must have encryption enabled.
-```
-
----
-
 ## GitHub Copilot Custom Instructions
+*Verified: May 2026*
+
 **Purpose**: Tailor Copilot responses to your project and workflow  
 **Source**: https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-custom-instructions
 
@@ -170,6 +185,8 @@ excludeAgent: "code-review"
 ---
 
 ## Cursor Rules
+*Verified: May 2026*
+
 **Purpose**: Persistent AI coding instructions for Cursor IDE  
 **Source**: https://cursor.com/docs/rules
 
@@ -204,6 +221,8 @@ Use functional components. Avoid class components.
 ---
 
 ## Kiro Steering
+*Verified: May 2026*
+
 **Purpose**: Give Kiro persistent knowledge of workspace conventions and architecture  
 **Source**: https://kiro.dev/docs/steering/
 
@@ -228,6 +247,8 @@ Add custom files freely (e.g., `testing.md`, `deployment.md`, `security.md`).
 ---
 
 ## ChatGPT Custom Instructions (OpenAI)
+*Verified: May 2026*
+
 **Purpose**: Personalize ChatGPT responses globally across all conversations  
 **Location**: ChatGPT Settings → Custom Instructions  
 **Scope**: Personal preferences only (not project-specific, not file-based)
@@ -263,8 +284,8 @@ Response style: Lead with the answer, put explanation after. Use code blocks for
 |------|----------|----------|
 | **CLAUDE.md** | Claude Code sessions | Project root, parent dirs, or `~/.claude` |
 | **AGENTS.md** | Copilot, Cursor, Cline, Codex, Jules | Project root + subdirs; `~/.codex/AGENTS.md` global |
-| **SKILL.md** | Shareable, reusable agent capabilities | `skills/{skill-name}/SKILL.md` |
-| **rules.md** | Amazon Q IDE compliance & standards | `.amazonq/rules/` |
+| **GEMINI.md** | Google Gemini CLI | `~/.gemini/GEMINI.md` global; per-directory in workspace |
+| **SKILL.md** | Shareable, reusable agent capabilities (Claude, Cursor, Gemini CLI, Codex CLI) | `skills/{skill-name}/SKILL.md` |
 | **copilot-instructions.md** | GitHub Copilot CLI (repo-wide) | `.github/copilot-instructions.md` |
 | **.github/instructions/*.instructions.md** | Copilot per-file-type rules | `.github/instructions/` |
 | **.cursor/rules/** | Cursor IDE (project or global) | `.cursor/rules/` |

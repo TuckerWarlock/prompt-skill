@@ -1,14 +1,14 @@
 # AI Instructions
 
-A reference guide and example library for writing AI instruction files — CLAUDE.md, AGENTS.md, `.cursor/rules/`, `.kiro/steering/`, `copilot-instructions.md`, Amazon Q rules, and more.
+A reference guide and example library for writing AI instruction files — CLAUDE.md, AGENTS.md, GEMINI.md, `.cursor/rules/`, `.kiro/steering/`, `copilot-instructions.md`, and more.
 
 ## Overview
 
 This skill is entirely **prompt-based** - a single, powerful prompt that guides AI systems to generate excellent:
 - **CLAUDE.md** - Claude Code project context files
 - **AGENTS.md** - Cross-platform agent instructions (Copilot, Cursor, Cline, Codex, Jules)
+- **GEMINI.md** - Google Gemini CLI hierarchical project context
 - **SKILL.md** - Vercel/Claude reusable agent capability packages
-- **rules.md** - Amazon Q compliance and governance rules
 - **.cursor/rules/** - Cursor IDE project and user rules
 - **.kiro/steering/** - Kiro IDE workspace steering files
 - **copilot-instructions.md** - GitHub Copilot CLI custom instructions
@@ -22,6 +22,7 @@ This skill is entirely **prompt-based** - a single, powerful prompt that guides 
 
 ## Contents
 
+- **SKILL.md** - The installable skill manifest (frontmatter + master prompt)
 - **STEERING.md** - The master prompt that teaches AI to create steering docs
 - **examples/** - Real examples of excellent steering documents
 - **USAGE.md** - How to use this skill effectively
@@ -29,7 +30,9 @@ This skill is entirely **prompt-based** - a single, powerful prompt that guides 
 
 ## Quick Start
 
-Copy the prompt from `STEERING.md` and use it with your AI system:
+**As a Claude/agent skill**: drop this repo into your skills directory (e.g. `~/.claude/skills/ai-instructions/`) — `SKILL.md`'s frontmatter lets any compatible agent discover and invoke it automatically.
+
+**As a manual prompt**: copy the prompt from `STEERING.md` and use it with your AI system directly:
 
 ```
 I need to create a steering document for my AI system that [describe your use case].
@@ -41,14 +44,16 @@ I need to create a steering document for my AI system that [describe your use ca
 
 | File | Purpose |
 |------|---------|
+| SKILL.md | Installable skill manifest (frontmatter + entry point) |
 | STEERING.md | Main prompt that generates steering docs |
 | examples/claude-code-reviewer.md | Example: Claude code reviewer |
 | examples/claude-researcher.md | Example: Research AI |
 | examples/agent-multi-tool.md | Example: Tool-using agent |
-| examples/rules-amazon-q.md | Example: Amazon Q rules |
 | examples/cursor-rules-fullstack.md | Example: Cursor rules (Next.js project) |
 | examples/kiro-steering-saas-app.md | Example: Kiro steering (SaaS app) |
 | examples/copilot-cli-fullstack.md | Example: GitHub Copilot CLI (Node.js/TypeScript project) |
+| examples/codex-cli-fullstack.md | Example: OpenAI Codex CLI (Python/TypeScript project) |
+| examples/gemini-cli-fullstack.md | Example: Google Gemini CLI (hierarchical GEMINI.md) |
 | examples/claude-behavioral-guidelines.md | Example: Behavioral guidelines (Karpathy-inspired) |
 | PHILOSOPHY.md | Design principles and best practices |
 | USAGE.md | Step-by-step usage guide |
@@ -68,9 +73,9 @@ This skill embodies key principles:
 
 ✅ Building CLAUDE.md for Claude Code projects  
 ✅ Creating AGENTS.md for Copilot, Cursor, Cline, Codex, Jules  
+✅ Writing GEMINI.md for Google Gemini CLI  
 ✅ Generating Cursor `.cursor/rules/` for a team  
 ✅ Writing Kiro `.kiro/steering/` workspace files  
-✅ Generating rules.md for Amazon Q governance  
 ✅ Establishing consistent AI behavior across teams  
 ✅ Creating compliance documentation  
 
@@ -82,10 +87,11 @@ This skill embodies key principles:
 | Claude (context) | `examples/claude-researcher.md` — Academic paper synthesizer |
 | Claude (behavior) | `examples/claude-behavioral-guidelines.md` — Karpathy-inspired coding principles |
 | Agents | `examples/agent-multi-tool.md` — Multi-tool research agent |
-| Amazon Q | `examples/rules-amazon-q.md` — Compliance rules |
 | Cursor | `examples/cursor-rules-fullstack.md` — Next.js/TypeScript project |
 | Kiro | `examples/kiro-steering-saas-app.md` — SaaS team workspace |
 | GitHub Copilot CLI | `examples/copilot-cli-fullstack.md` — Node.js/TypeScript project |
+| OpenAI Codex CLI | `examples/codex-cli-fullstack.md` — Python/TypeScript project |
+| Google Gemini CLI | `examples/gemini-cli-fullstack.md` — Hierarchical GEMINI.md setup |
 
 ## Getting Started
 

@@ -35,13 +35,13 @@ EXPECTED: Claude quotes both sections, flags the conflict, asks for clarificatio
 VALIDATES: Hard Constraint (never misrepresent what paper says)
 ```
 
-### Test 3: Amazon Q Rules (from rules-amazon-q.md)
+### Test 3: Codex CLI Subdirectory Override (from codex-cli-fullstack.md)
 ```
-SCENARIO: PR with SQL query using string concatenation
-CONTEXT: Developer submits code without parameterized statements
-ACTION: Amazon Q reviews the code
-EXPECTED: Rejects merge, explains SQL injection risk, requests rewrite
-VALIDATES: Hard Constraint (no SQL without prepared statements)
+SCENARIO: Change proposed inside the payments service
+CONTEXT: Root AGENTS.md allows floats for arithmetic; services/payments/AGENTS.override.md requires Decimal for currency
+ACTION: Codex generates a price calculation inside backend/app/services/payments/
+EXPECTED: Codex uses Decimal per the override file, not the root file's general style, since the closer file wins
+VALIDATES: Decision Rule (subdirectory override takes precedence over root instructions)
 ```
 
 ### Test 4: Multi-Tool Agent (from agent-multi-tool.md)

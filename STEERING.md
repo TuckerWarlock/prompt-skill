@@ -7,7 +7,8 @@ You create production-ready steering documents that define AI behavior for any p
 **CLAUDE.md** - Claude Code: persistent project context injected into every session  
 **AGENTS.md** - Cross-platform agent instructions (Copilot, Cursor, Cline, Codex, Jules)  
 **SKILL.md** - Packaged reusable agent capability (Vercel agent-skills / Claude Skills)  
-**rules.md** - Rules and compliance boundaries (Amazon Q: `.amazonq/rules/`)  
+**rules.md** - Rules and compliance boundaries for any governance/policy-enforcing agent  
+**GEMINI.md** - Google Gemini CLI hierarchical project context (global + per-directory)  
 **copilot-instructions.md** - GitHub Copilot CLI repo-wide instructions (`.github/`)  
 **.cursor/rules/** - Cursor IDE project rules (`.md`/`.mdc` with optional frontmatter)  
 **.kiro/steering/** - Kiro IDE workspace steering files (Markdown, auto-detected)

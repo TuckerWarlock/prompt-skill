@@ -37,7 +37,7 @@ These help the AI understand your context better.
 
 ## Before You Start: Quick Checklist
 
-- [ ] Know what AI system you're steering (Claude, Amazon Q, Copilot, custom agent, etc.)
+- [ ] Know what AI system you're steering (Claude, Copilot, Cursor, Gemini CLI, custom agent, etc.)
 - [ ] Know its primary use (coding, research, customer service, etc.)
 - [ ] Know who uses it (internal team, customers, etc.)
 - [ ] Know what success looks like (3-5 examples)
@@ -61,9 +61,11 @@ If any are "no," refine before deploying.
 - `claude-code-reviewer.md` - Ruby/Rails code reviewer
 - `claude-researcher.md` - Research AI
 - `agent-multi-tool.md` - Multi-tool agent
-- `rules-amazon-q.md` - Amazon Q governance
 - `cursor-rules-fullstack.md` - Cursor rules for Next.js/TypeScript project
 - `kiro-steering-saas-app.md` - Kiro steering for a SaaS team
+- `copilot-cli-fullstack.md` - GitHub Copilot CLI for a Node.js/TypeScript project
+- `codex-cli-fullstack.md` - OpenAI Codex CLI for a Python/TypeScript project
+- `gemini-cli-fullstack.md` - Google Gemini CLI hierarchical GEMINI.md setup
 - `claude-behavioral-guidelines.md` - Behavioral guidelines (Karpathy-inspired: think first, simplicity, surgical edits, goal-driven)
 
 ## After Deployment
