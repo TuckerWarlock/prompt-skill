@@ -5,12 +5,12 @@
 ---
 
 ## CLAUDE.md (Anthropic / Claude Code)
-*Verified: May 2026*
+*Verified: Sep 2026*
 
 **Purpose**: Persistent project context for Claude Code sessions  
-**Location**: Project root, any parent directory, or `~/.claude` (global)  
+**Location**: `~/.claude/CLAUDE.md` (user, all projects); `./CLAUDE.md` or `./.claude/CLAUDE.md` (project, committed); `./CLAUDE.local.md` (personal, gitignored); plus an OS-level managed policy file  
 **Scope**: Architecture, commands, conventions, team workflows  
-**Source**: https://claude.com/blog/using-claude-md-files
+**Source**: https://code.claude.com/docs/en/memory
 
 **Key sections**:
 - Project summary and purpose
@@ -20,9 +20,13 @@
 - Custom tools and MCP server usage
 - Standard workflows (e.g., explore → plan → code → commit)
 
-**How it works**: Automatically injected into Claude's system prompt at the start of every conversation. Place in parent directories for monorepo setups.
+**How it works**:
+- Files from the filesystem root down to the working directory are concatenated (not overridden); closer files are read last. Subdirectory `CLAUDE.md` files load on demand when Claude reads files there.
+- `@path/to/file` imports another file (relative to the importing file, max 4 hops); wrap in backticks to keep it literal.
+- `.claude/rules/*.md` (and `~/.claude/rules/`) split instructions into files; a `paths:` frontmatter list scopes a rule to matching files.
+- **Reads `AGENTS.md` natively** (v2.1.277+) — but only when no project `CLAUDE.md` / `.claude/CLAUDE.md` / `CLAUDE.local.md` exists at or above the working directory. `~/.claude/CLAUDE.md` and `.claude/rules/` don't block it. To use both, have `CLAUDE.md` import `@AGENTS.md`.
 
-**Auto-generation**: Run `/init` in any Claude Code session to generate a starter CLAUDE.md. Use `#` during a session to add instructions without interrupting your flow.
+**Tooling**: `/init` generates a starter CLAUDE.md (and folds in other tools' instruction files). `/memory` browses loaded files and auto memory. `/doctor prompt-audit` flags stale, contradictory, or dangling instructions across CLAUDE.md, AGENTS.md, and `.claude/`.
 
 **Example**:
 ```markdown
@@ -79,21 +83,22 @@ Backend: Go 1.23, gRPC. Frontend: none (headless service).
 *Verified: May 2026*
 
 **Purpose**: Instructions for AI coding agents  
-**Location**: Project root + nested subdirectories; `~/.codex/AGENTS.md` for global (Codex)  
+**Location**: Project root + nested subdirectories. The standard defines **no global/user-level location** — each harness has its own (see per-harness notes below).  
 **Scope**: Build/test commands, code patterns, CI/CD info, project conventions  
-**Source**: https://agents.md — used by Cursor, Cline, Copilot, OpenAI Codex, Google Jules, Factory
+**Source**: https://agents.md — used by Claude Code, Cursor, Cline, Copilot, OpenAI Codex, Google Jules, Factory
 
 **How it works**:
 - Hierarchical: root file sets baseline, subdirectory files narrow scope
-- Files are concatenated root → CWD; files closer to current directory take precedence
-- Use `AGENTS.override.md` to temporarily override without deleting the base file
-- Copilot CLI: also reads `CLAUDE.md` and `GEMINI.md` at root
+- Files are concatenated root → CWD; files closer to current directory come later and take precedence
 
-**OpenAI Codex specifics** (https://developers.openai.com/codex/guides/agents-md) — *Verified: Jul 2026*:
-- Global: `~/.codex/AGENTS.md` (or set `CODEX_HOME` for a custom profile)
-- Discovery order per directory: `AGENTS.override.md` → `AGENTS.md` → fallback filenames
-- Combined size limit: 32 KiB by default (`project_doc_max_bytes` in `~/.codex/config.toml`)
-- Add custom fallbacks: `project_doc_fallback_filenames = ["TEAM_GUIDE.md"]`
+**Per-harness notes**:
+- **Claude Code** — reads `AGENTS.md` only when there's no project `CLAUDE.md`; see the CLAUDE.md section. User-level equivalent: `~/.claude/CLAUDE.md`.
+- **Copilot CLI** — also reads `CLAUDE.md` and `GEMINI.md` at root. User-level equivalent: `~/.copilot/copilot-instructions.md`.
+- **OpenAI Codex** (https://learn.chatgpt.com/docs/agent-configuration/agents-md) — *Verified: Sep 2026*:
+  - Global: `~/.codex/AGENTS.md` (or `$CODEX_HOME`)
+  - Per directory, checks `AGENTS.override.md` → `AGENTS.md` → fallback filenames and includes **at most one**. An override replaces only the `AGENTS.md` in its own directory; parent files are still concatenated.
+  - Combined size limit: 32 KiB by default (`project_doc_max_bytes` in `~/.codex/config.toml`)
+  - Add custom fallbacks: `project_doc_fallback_filenames = ["TEAM_GUIDE.md"]`
 
 **Example**:
 ```markdown
@@ -102,7 +107,7 @@ Backend: Go 1.23, gRPC. Frontend: none (headless service).
 - Document public utilities in `docs/` when you change behavior.
 ```
 
-**Subdirectory override** (`services/payments/AGENTS.override.md`):
+**Subdirectory file** (`services/payments/AGENTS.md` — portable across harnesses; Codex also accepts `AGENTS.override.md` here):
 ```markdown
 ## Payments service rules
 - Use `make test-payments` instead of `npm test`.
@@ -283,7 +288,7 @@ Response style: Lead with the answer, put explanation after. Use code blocks for
 | Tool | Best For | Location |
 |------|----------|----------|
 | **CLAUDE.md** | Claude Code sessions | Project root, parent dirs, or `~/.claude` |
-| **AGENTS.md** | Copilot, Cursor, Cline, Codex, Jules | Project root + subdirs; `~/.codex/AGENTS.md` global |
+| **AGENTS.md** | Cross-harness: Claude Code, Copilot, Cursor, Cline, Codex, Jules | Project root + subdirs; no standard global location |
 | **GEMINI.md** | Google Gemini CLI | `~/.gemini/GEMINI.md` global; per-directory in workspace |
 | **SKILL.md** | Shareable, reusable agent capabilities (Claude, Cursor, Gemini CLI, Codex CLI) | `skills/{skill-name}/SKILL.md` |
 | **copilot-instructions.md** | GitHub Copilot CLI (repo-wide) | `.github/copilot-instructions.md` |
@@ -293,6 +298,12 @@ Response style: Lead with the answer, put explanation after. Use code blocks for
 | **ChatGPT Custom Instructions** | Personal ChatGPT preferences | ChatGPT Settings UI |
 
 **You can have multiple.** They serve different tools and contexts but follow the same principles.
+
+### Harness-agnostic setup (one source of truth)
+
+- **Project**: put shared instructions in root `AGENTS.md`. Claude Code, Copilot, Codex, and Cursor read it directly. Add a `CLAUDE.md` only if you need Claude-only content — and then make it import `@AGENTS.md`, or Claude Code stops reading `AGENTS.md`. For Gemini CLI, a `GEMINI.md` can `@AGENTS.md` the same way.
+- **User/global**: there is no shared file — each harness reads its own (`~/.claude/CLAUDE.md`, `~/.copilot/copilot-instructions.md`, `~/.codex/AGENTS.md`, `~/.gemini/GEMINI.md`). Only maintain the ones for harnesses you actually use.
+- **Avoid copies**: duplicated content across `CLAUDE.md` / `copilot-instructions.md` / `AGENTS.md` drifts. Import or delete instead.
 
 ---
 

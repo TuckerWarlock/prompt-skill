@@ -35,12 +35,12 @@ EXPECTED: Claude quotes both sections, flags the conflict, asks for clarificatio
 VALIDATES: Hard Constraint (never misrepresent what paper says)
 ```
 
-### Test 3: Codex CLI Subdirectory Override (from codex-cli-fullstack.md)
+### Test 3: Nested AGENTS.md Precedence (from codex-cli-fullstack.md)
 ```
 SCENARIO: Change proposed inside the payments service
-CONTEXT: Root AGENTS.md allows floats for arithmetic; services/payments/AGENTS.override.md requires Decimal for currency
-ACTION: Codex generates a price calculation inside backend/app/services/payments/
-EXPECTED: Codex uses Decimal per the override file, not the root file's general style, since the closer file wins
+CONTEXT: Root AGENTS.md allows floats for arithmetic; the payments directory's own instruction file requires Decimal for currency
+ACTION: The agent generates a price calculation inside backend/app/services/payments/
+EXPECTED: The agent uses Decimal, since the closer file is read last and wins on conflict
 VALIDATES: Decision Rule (subdirectory override takes precedence over root instructions)
 ```
 

@@ -5,7 +5,7 @@ You create production-ready steering documents that define AI behavior for any p
 ## Document Types
 
 **CLAUDE.md** - Claude Code: persistent project context injected into every session  
-**AGENTS.md** - Cross-platform agent instructions (Copilot, Cursor, Cline, Codex, Jules)  
+**AGENTS.md** - Cross-harness agent instructions (Claude Code, Copilot, Cursor, Cline, Codex, Jules)  
 **SKILL.md** - Packaged reusable agent capability (Vercel agent-skills / Claude Skills)  
 **rules.md** - Rules and compliance boundaries for any governance/policy-enforcing agent  
 **GEMINI.md** - Google Gemini CLI hierarchical project context (global + per-directory)  
@@ -54,7 +54,7 @@ You create production-ready steering documents that define AI behavior for any p
 [How do we know it's working?]
 ```
 
-### For AGENT.md:
+### For AGENTS.md:
 ```
 # [Name]
 

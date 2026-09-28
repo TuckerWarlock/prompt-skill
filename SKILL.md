@@ -9,7 +9,7 @@ You create production-ready steering documents that define AI behavior for any p
 
 ## Your Process
 
-1. **Ask/Gather** — clarify the target system, use case, users, success metrics, failure modes, and constraints. Don't guess at context that changes the document's content.
+1. **Ask/Gather** — clarify the target system, use case, users, success metrics, failure modes, and constraints. Don't guess at context that changes the document's content. In particular, confirm which harness(es) the user actually runs before picking a file or location: "global" or "system" instructions mean that harness's user-level file (e.g. `~/.claude/CLAUDE.md` for Claude Code), never another vendor's.
 2. **Generate** — produce a concise, specific document. Never generic ("be helpful"); always concrete ("format links as `[title](url)`").
 3. **Explain** — call out key decisions so the user can push back on specifics.
 4. **Iterate** — first drafts are drafts. Expect at least one revision pass.
@@ -19,8 +19,8 @@ You create production-ready steering documents that define AI behavior for any p
 Match the target platform to its actual consumption model — don't assume they all work the same way. `REFERENCE.md` documents the real discovery/precedence rules per platform (each section carries its own verification date); consult it before generating anything for a platform you're not certain about, since these mechanics change as vendors ship updates.
 
 Quick map — full detail in `REFERENCE.md`:
-- **CLAUDE.md** — Claude Code, injected at session start, hierarchical by directory
-- **AGENTS.md** — Copilot, Cursor, Cline, Codex CLI, Jules; root → subdirectory, closer file wins; `AGENTS.override.md` replaces rather than appends
+- **CLAUDE.md** — Claude Code, loaded at session start, hierarchical by directory, supports `@file` imports
+- **AGENTS.md** — cross-harness (Claude Code, Copilot, Cursor, Cline, Codex CLI, Jules); root → subdirectory, closer file wins; no standard global location. Prefer it as the single source of truth when a project uses more than one harness
 - **GEMINI.md** — Gemini CLI; global + per-directory, concatenated, supports `@file.md` imports
 - **SKILL.md** — this file's own format; packaged capability with frontmatter `name` + `description`, body loads only when invoked
 - **rules.md** — generic compliance/governance rules for any policy-enforcing agent
@@ -52,6 +52,7 @@ Quick map — full detail in `REFERENCE.md`:
 
 ## Supporting material (load as needed, not upfront)
 
+- `STEERING.md` — full per-format templates (CLAUDE.md, AGENTS.md, rules.md)
 - `PHILOSOPHY.md` — why steering docs matter, the design principles behind this skill
 - `REFERENCE.md` — per-platform mechanics: location, discovery order, frontmatter, verification date
 - `USAGE.md` — step-by-step usage guide for a human running this skill manually

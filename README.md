@@ -6,7 +6,7 @@ A reference guide and example library for writing AI instruction files — CLAUD
 
 This skill is entirely **prompt-based** - a single, powerful prompt that guides AI systems to generate excellent:
 - **CLAUDE.md** - Claude Code project context files
-- **AGENTS.md** - Cross-platform agent instructions (Copilot, Cursor, Cline, Codex, Jules)
+- **AGENTS.md** - Cross-platform agent instructions (Claude Code, Copilot, Cursor, Cline, Codex, Jules)
 - **GEMINI.md** - Google Gemini CLI hierarchical project context
 - **SKILL.md** - Vercel/Claude reusable agent capability packages
 - **.cursor/rules/** - Cursor IDE project and user rules
@@ -72,7 +72,7 @@ This skill embodies key principles:
 ## Use Cases
 
 ✅ Building CLAUDE.md for Claude Code projects  
-✅ Creating AGENTS.md for Copilot, Cursor, Cline, Codex, Jules  
+✅ Creating AGENTS.md for Claude Code, Copilot, Cursor, Cline, Codex, Jules  
 ✅ Writing GEMINI.md for Google Gemini CLI  
 ✅ Generating Cursor `.cursor/rules/` for a team  
 ✅ Writing Kiro `.kiro/steering/` workspace files  

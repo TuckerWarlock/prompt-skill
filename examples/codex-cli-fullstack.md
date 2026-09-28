@@ -49,7 +49,7 @@ Example of a complete Codex CLI instruction setup for a FastAPI (Python) backend
 - Any change here requires a corresponding entry in `backend/tests/payments/` — no exceptions.
 ```
 
-This file is discovered instead of the root `AGENTS.md` for anything under `backend/app/services/payments/` — Codex walks up from the working directory and prefers the closer, more specific file.
+For work under `backend/app/services/payments/`, Codex concatenates root `AGENTS.md` first, then this file — so these rules come last and win on conflict. The override name only matters if `payments/` also had its own `AGENTS.md`: Codex would load the override instead of it.
 
 ---
 
@@ -60,7 +60,7 @@ This file is discovered instead of the root `AGENTS.md` for anything under `back
 project_doc_max_bytes = 49152
 
 # Fall back to CLAUDE.md if a directory has one but no AGENTS.md
-project_doc_fallback_filenames = ["AGENTS.md", "CLAUDE.md"]
+project_doc_fallback_filenames = ["CLAUDE.md"]
 
 [mcp_servers.postgres]
 command = "/usr/local/bin/postgres-mcp-server"
@@ -76,6 +76,6 @@ args = ["--sandbox"]
 ## Why This Works
 
 - Root `AGENTS.md` sets the monorepo-wide baseline — stack, layout, and testing commands every change needs.
-- `AGENTS.override.md` in `payments/` replaces (not appends to) the root file for that subtree, so a security-sensitive service gets its own tight rules without root `AGENTS.md` growing unrelated caveats.
+- `AGENTS.override.md` in `payments/` layers tight rules on top of the root baseline for that subtree, without root `AGENTS.md` growing unrelated caveats.
 - `config.toml` is where cross-project defaults live — `project_doc_max_bytes` prevents truncation in a large monorepo, and MCP servers are declared once globally instead of per session.
-- Codex's discovery is deliberately simple: walk up from cwd, no hidden precedence rules — that predictability is why the override file works the way it reads.
+- Codex's discovery is deliberately simple: root → cwd, at most one file per directory, later files win — no hidden precedence rules.
